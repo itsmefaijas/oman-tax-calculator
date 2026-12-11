@@ -27,3 +27,7 @@ Run `node --test` from this folder for the nine calculation tests. Browser smoke
 For GitHub Pages, publish this directory as the repository root. All asset and module references are relative.
 
 
+
+## Author and license
+
+Built by [Faijas Thacharakkal](https://itsmefaijas.com/) · Co-founder at [AutoTechServe](https://autotechserve.com/). MIT licensed.
