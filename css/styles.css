@@ -81,6 +81,7 @@ input[type=radio], input[type=checkbox] { flex: none; accent-color: var(--brand)
 .registration-result[data-state="review"] { background: #fff4d7; border-color: #a17416; }
 .feedback { color: var(--brand); font-size: .87rem; margin-top: .65rem; min-height: 1.4rem; }
 footer { font-size: .82rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; border-top: 1px solid var(--line); padding-top: .6rem; }
+footer .credit { flex-basis: 100%; }
 #print-summary { display: none; }
 @media (max-width: 720px) {
   .shell { width: calc(100% - 1.5rem); }
