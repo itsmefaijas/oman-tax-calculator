@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate Oman VAT and corporate income tax, compare rolling VAT registration totals, and export a calculation summary.">
+  <meta name="color-scheme" content="light">
+  <title>Oman Tax Calculator</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="intro">
+      <p class="eyebrow">OMAN · TAX ESTIMATES</p>
+      <h1>Oman Tax Calculator</h1>
+      <p>Estimate VAT and Oman corporate income tax, with a breakdown you can copy or print.</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Tax calculators">
+      <button type="button" role="tab" id="vat-tab" aria-selected="true" aria-controls="vat-panel">VAT</button>
+      <button type="button" role="tab" id="corporate-tab" aria-selected="false" aria-controls="corporate-panel" tabindex="-1">Corporate Tax</button>
+    </div>
+
+    <section id="vat-panel" role="tabpanel" aria-labelledby="vat-tab">
+      <div class="workspace">
+        <form class="card form-card" id="vat-form" novalidate>
+          <h2>VAT details</h2>
+          <div class="fields">
+            <label>Country
+              <select name="country">
+                <option value="OM" selected>Oman</option>
+                <option value="AE">United Arab Emirates</option>
+                <option value="BH">Bahrain</option>
+                <option value="SA">Saudi Arabia</option>
+                <option value="QA">Qatar</option>
+                <option value="KW">Kuwait</option>
+              </select>
+            </label>
+            <label>Tax treatment
+              <select name="treatment">
+                <option value="standard">Standard rate</option>
+                <option value="zero-rated">Zero-rated</option>
+                <option value="exempt">Exempt</option>
+              </select>
+            </label>
+          </div>
+          <fieldset id="vat-mode">
+            <legend>Price basis</legend>
+            <div class="segmented">
+              <label><input type="radio" name="mode" value="exclusive" checked> VAT excluded</label>
+              <label><input type="radio" name="mode" value="inclusive"> VAT included</label>
+            </div>
+          </fieldset>
+          <label for="vat-amount">Amount</label>
+          <div class="money-input"><input id="vat-amount" name="amount" inputmode="decimal" value="100" required aria-describedby="vat-hint"><span id="vat-currency">OMR</span></div>
+          <p class="hint" id="vat-hint">Enter a net amount before VAT. Use a decimal point and up to 3 decimal places.</p>
+          <p class="error" id="vat-error" role="alert" hidden></p>
+          <button type="submit" class="primary" id="vat-calculate">Calculate VAT</button>
+        </form>
+        <section class="card result" aria-labelledby="vat-result-title">
+          <div class="result-top">
+            <h2 id="vat-result-title">VAT breakdown</h2>
+            <output id="vat-result" aria-live="polite"></output>
+          </div>
+          <div class="actions">
+            <button type="button" data-copy="vat" disabled>Copy summary</button>
+            <button type="button" data-print="vat" disabled>Print</button>
+            <button type="button" data-whatsapp="vat" disabled>Share on WhatsApp</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="card threshold" aria-labelledby="threshold-title">
+        <div class="threshold-header">
+          <div><h2 id="threshold-title">Oman VAT registration check</h2>
+          <p class="hint" id="registration-hint">Compare eligible supplies for the current month plus the previous or next 11 months. For resident businesses.</p></div>
+          <p class="badge">OMR 38,500 threshold</p>
+        </div>
+        <form id="registration-form" novalidate>
+          <div class="registration-fields">
+            <label>Past 12 months (OMR)
+              <input name="past12Months" inputmode="decimal" placeholder="0.000" required aria-describedby="registration-hint">
+            </label>
+            <label>Projected 12 months (OMR)
+              <input name="next12Months" inputmode="decimal" placeholder="0.000" required aria-describedby="registration-hint">
+            </label>
+            <button type="submit" class="secondary">Check threshold</button>
+          </div>
+          <p class="error" id="registration-error" role="alert" hidden></p>
+          <output id="registration-result" class="registration-result" aria-live="polite" hidden></output>
+        </form>
+      </section>
+    </section>
+
+    <section id="corporate-panel" role="tabpanel" aria-labelledby="corporate-tab" hidden>
+      <div class="workspace">
+        <form class="card form-card" id="corporate-form" novalidate>
+          <h2>Oman income tax details</h2>
+          <label>Tax regime
+            <select name="regime">
+              <option value="standard">Standard · 15%</option>
+              <option value="small-business">Qualifying small enterprise · 3%</option>
+            </select>
+          </label>
+          <label class="confirmation" id="eligibility" hidden>
+            <input type="checkbox" name="confirmed">
+            <span>I have confirmed eligibility for the 3% regime. <a href="https://tms.taxoman.gov.om/portal/web/taxportal/income-tax-faqs">Check the criteria</a>.</span>
+          </label>
+          <label>Accounting profit (OMR)
+            <input name="accountingProfit" inputmode="decimal" value="10000.000" required>
+          </label>
+          <div class="fields">
+            <label>Add-backs (OMR)
+              <input name="addBacks" inputmode="decimal" placeholder="0.000">
+            </label>
+            <label>Eligible prior losses (OMR)
+              <input name="eligibleLosses" inputmode="decimal" placeholder="0.000" aria-describedby="loss-hint">
+            </label>
+          </div>
+          <p class="hint" id="loss-hint">Enter only losses you have verified are deductible. The usual carry-forward period is five years, with exceptions.</p>
+          <p class="error" id="corporate-error" role="alert" hidden></p>
+          <button type="submit" class="primary">Calculate corporate tax</button>
+        </form>
+        <section class="card result" aria-labelledby="corporate-result-title">
+          <div class="result-top">
+            <h2 id="corporate-result-title">Corporate tax breakdown</h2>
+            <output id="corporate-result" aria-live="polite"></output>
+          </div>
+          <div class="actions">
+            <button type="button" data-copy="corporate" disabled>Copy summary</button>
+            <button type="button" data-print="corporate" disabled>Print</button>
+            <button type="button" data-whatsapp="corporate" disabled>Share on WhatsApp</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <p class="feedback" id="feedback" role="status"></p>
+    <footer>
+      <p>Planning estimates. Confirm the applicable treatment, eligibility and filing deadline before filing.</p>
+      <a href="https://tms.taxoman.gov.om/portal/tax-rate">Oman Tax Authority rates</a>
+    </footer>
+    <section id="print-summary" aria-label="Print summary"></section>
+  </main>
+</body>
+</html>
+
+

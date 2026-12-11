@@ -1,0 +1,6 @@
+{
+  "name": "oman-tax-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
